@@ -51,12 +51,27 @@ This project has two equally important goals:
 | `vc-stage5-csharp` | Stage 5 — C# WPF |
 | `vc-stage6-rails` | Stage 6 — Ruby on Rails |
 | `vc-stage7-python` | Stage 7 — Python + React |
+| `vc-stage8-mobile` | Stage 8 — React Native (or Flutter) |
 
-### Branch Strategy (all stage repos)
 
-- `main` — stable, merged only via PR
-- `feature/<name>` — one branch per story/feature
-- No direct pushes to main
+### Branch Strategy
+
+Branch discipline evolves across stages to reflect the tooling and practices of each era.
+Git is used from Stage 1 onward as a modern concession — it would not have existed then.
+
+| Stage | Strategy |
+|-------|----------|
+| 1 — Clipper | Direct push to `main`. No branches. |
+| 2 — VB6 | Direct push to `main`. No branches. |
+| 3 — Delphi | `dev` branch. Merge to `main` at feature completion. No PR. |
+| 4 — C++Builder | Feature branches. Manual merge to `main` after self-review. |
+| 5 — C# WPF | Feature branches + PR required to merge to `main`. |
+| 6 — Rails | Feature branches + PR + CI must pass before merge. |
+| 7 — Python+React | Same as Stage 6, with PR template and automated linting enforced. |
+| 8 — React native | Same as Stage 6, with PR template and automated linting enforced. |
+
+The rule `main` is always stable holds in all stages.
+How you get there changes.
 
 ---
 
@@ -73,6 +88,7 @@ This project has two equally important goals:
 | 5 | C# WPF | Layered architecture | Stock | .NET / Windows |
 | 6 | Ruby on Rails | Convention over configuration | Stock | Docker + WSL |
 | 7 | Python + React | Distributed + concurrency | Capacity | Docker + WSL |
+| 8 | React Native | Mobile / Cross-platform | Capacity | WSL + physical device / emulator |
 
 ### Stage Rules
 
@@ -100,8 +116,8 @@ The four key disciplines evolve incrementally across stages:
 | 4 — C++Builder | Spec + acceptance criteria | Unit tests alongside code | Claude CR, findings must be resolved | Full Jira hierarchy |
 | 5 — C# WPF | Interface contracts in spec | TDD starts here | Claude CR blocking | PR template enforced |
 | 6 — Rails | BDD acceptance scenarios | Full TDD, CI-gated | Claude Code CLI | Commit IDs in Jira |
-| 7 — Python+React | API-first, OpenAPI spec | TDD + E2E, CI blocking | Automated linting + CR | Full story mapping |
-
+| 7 — Python+React | API-first, OpenAPI spec | TDD + E2E, CI blocking, PACT provider tests | Automated linting + CR | Full story mapping |
+| 8 — Mobile | API contract as spec (no backend changes) | Component tests + contract tests (Pact) + E2E on device | Claude Code CLI + linting | Full story mapping |
 ---
 
 ## 4. Core Invariants (All Stages)
@@ -144,6 +160,10 @@ Later stages do NOT redefine earlier ones — they extend them.
 | Streaming link | Stage 7 | External URL, session-gated |
 | Concurrent session limit | Stage 7 | Replaces stock constraint |
 | Advanced search / filters | Stage 7 | Full-text, multi-criteria |
+| Movie data enrichment via external API | Stage 6 | OMDb or similar; title, poster, genre auto-fill on creation |
+| Extended metadata exploration (ratings, cast, etc.) | Stage 7 | Expand API usage; data available to FE via own API |
+| Mobile UX / offline state | Stage 8 | Consume Stage 7 API from a mobile client |
+| Cross-platform UI | Stage 8 | React Native or Flutter; same constraint as Stage 7 |
 
 > **Rule:** When designing a stage, review this table.
 > If a concept is not listed for that stage or earlier, it is forbidden.
@@ -198,7 +218,10 @@ Later stages do NOT redefine earlier ones — they extend them.
 | Docker | Mandatory for stages 6–7, optional for 5 |
 | DOSBox | Stages 1 (via WSL or native Windows) |
 | Claude Desktop App | Spec design, architecture, iteration |
-| Claude Code CLI (WSL) | Code review, test generation, implementation help — stages 6–7 primarily |
+| Claude Code CLI (WSL) | Code review, test generation, implementation help — stages 6–8 primarily |
+| Expo CLI | Stage 8 — local mobile development and device/emulator runner |
+| Android Emulator / iOS Simulator | Stage 8 — local testing targets |
+| EAS CLI | Stage 8 — cloud builds and distribution |
 
 ### Claude Code Usage by Stage
 
@@ -206,7 +229,7 @@ Later stages do NOT redefine earlier ones — they extend them.
 |--------|--------------------------|-----|
 | 1–2 | Desktop App | Spec review, concept discussion |
 | 3–5 | Desktop App + light CLI | Spec + targeted code questions |
-| 6–7 | CLI in WSL (main) + Desktop App | Full workflow: specs, review, tests |
+| 6–8 | CLI in WSL (main) + Desktop App | Full workflow: specs, review, tests |
 
 ### Hosting (Web Stages)
 
@@ -214,11 +237,13 @@ Later stages do NOT redefine earlier ones — they extend them.
 |-------|-------|--------|
 | 6 (Rails) | Docker Compose | Fly.io or Render (free tier) |
 | 7 (Python+React) | Docker Compose | Fly.io + managed Redis |
+| 8 (Mobile) | Expo Go (device/emulator) | EAS Build (Expo) or TestFlight/Play Store internal |
 
 ### Docker Policy
 
 - **Stage 6:** Rails app + PostgreSQL in Docker Compose. Required (Windows compatibility).
 - **Stage 7:** Python/FastAPI + React + Redis + optional RabbitMQ in Docker Compose.
+- **Stage 8:** No Docker. Mobile app runs via Expo CLI locally and connects to the Stage 7 API deployed remotely. No new backend infrastructure.
 - Earlier stages: optional, not required.
 
 ---
@@ -235,6 +260,7 @@ vc4-cppbuilder
 vc5-csharp
 vc6-rails
 vc7-python
+vc8-mobile
 ```
 
 ### Hierarchy
@@ -321,7 +347,7 @@ Each stage targets specific skills beyond "learn technology X."
 | 5 | Layered architecture in a typed, enterprise-style language. Services, repositories, unit testing discipline. |
 | 6 | Convention over configuration. MVC. How Rails shapes decisions. Auth. Background jobs. |
 | 7 | Distributed systems basics. REST API design. SPA/frontend architecture. Concurrency and state. Redis. |
-
+| 8 | Consuming an existing REST API from mobile. Cross-platform UI constraints. Offline/online state management. UX design for small screens. No backend changes. |
 ---
 
 ## 12. AI Usage Rules
