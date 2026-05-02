@@ -85,6 +85,23 @@ Each stage is **self-contained** and defined by:
 **Allowed / Forbidden concepts are strictly enforced per stage.**
 A concept that belongs to stage N must not appear in stage N-1, even if it seems natural.
 
+#### Development Practice Progression
+
+Each stage deliberately mirrors the development culture of its era.
+This is intentional — do not apply modern practices to early stages.
+
+The four key disciplines evolve incrementally across stages:
+
+| Stage | Spec-Driven | Testing | Code Review | Docs & Jira |
+|-------|------------|---------|-------------|-------------|
+| 1 — Clipper | Prose notes before coding | Manual, after implementation | None | Physical notebook equivalent |
+| 2 — VB6 | Written functional spec | Manual test plan, post-impl | Self-review checklist | Loose Jira, basic PRs |
+| 3 — Delphi | Full spec, section sign-off | Manual, edge cases pre-defined | Claude CR skill (informal) | Jira linked to PRs |
+| 4 — C++Builder | Spec + acceptance criteria | Unit tests alongside code | Claude CR, findings must be resolved | Full Jira hierarchy |
+| 5 — C# WPF | Interface contracts in spec | TDD starts here | Claude CR blocking | PR template enforced |
+| 6 — Rails | BDD acceptance scenarios | Full TDD, CI-gated | Claude Code CLI | Commit IDs in Jira |
+| 7 — Python+React | API-first, OpenAPI spec | TDD + E2E, CI blocking | Automated linting + CR | Full story mapping |
+
 ---
 
 ## 4. Core Invariants (All Stages)
@@ -103,8 +120,7 @@ The domain grows incrementally. Each stage introduces new concepts.
 Later stages do NOT redefine earlier ones — they extend them.
 
 | Concept | First Appears | Notes |
-|---------|--------------|-------|
-| Movie | Stage 1 | Core entity throughout |
+|---------|---------------|-------|
 | Stock (physical copies) | Stage 1 | Constraint for stages 1–6 |
 | Rental | Stage 1 | Core lifecycle entity |
 | Pricing | Stage 1 | Simple flat rate |
@@ -144,6 +160,7 @@ Later stages do NOT redefine earlier ones — they extend them.
   tech.md         — How it is built
   test_cases.md   — Validation scenarios
 ```
+
 
 ### PRD Required Sections
 1. Overview

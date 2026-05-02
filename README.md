@@ -65,4 +65,30 @@ These must hold in every stage.
 
 ---
 
+## Development Practice Progression
+
+Each stage deliberately mirrors the development culture of its era.
+This is intentional — do not apply modern practices to early stages.
+
+The four key disciplines evolve incrementally across stages:
+
+| Stage | Spec-Driven | Testing | Code Review | Docs & Jira |
+|-------|------------|---------|-------------|-------------|
+| 1 — Clipper | Prose notes before coding | Manual, after implementation | None | Physical notebook equivalent |
+| 2 — VB6 | Written functional spec | Manual test plan, post-impl | Self-review checklist | Loose Jira, basic PRs |
+| 3 — Delphi | Full spec, section sign-off | Manual, edge cases pre-defined | Claude CR skill (informal) | Jira linked to PRs |
+| 4 — C++Builder | Spec + acceptance criteria | Unit tests alongside code | Claude CR, findings must be resolved | Full Jira hierarchy |
+| 5 — C# WPF | Interface contracts in spec | TDD starts here | Claude CR blocking | PR template enforced |
+| 6 — Rails | BDD acceptance scenarios | Full TDD, CI-gated | Claude Code CLI | Commit IDs in Jira |
+| 7 — Python+React | API-first, OpenAPI spec | TDD + E2E, CI blocking | Automated linting + CR | Full story mapping |
+
+### Why this matters
+
+If you are reviewing code or specs for a given stage, apply only the practices
+defined for that stage. Suggesting TDD for Stage 1 or skipping a test plan for
+Stage 6 are both errors — one anachronistic, one regressive.
+
+When in doubt: check this table, then read the `## Development Strategy` section
+in the stage's own README.
+
 *Organization: https://github.com/scaledVideoClub*
